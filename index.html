@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🌸 Loves Me, Loves Me Not 💖</title>
+  <meta name="description" content="Tap each petal to find out... Loves me, or loves me not? 🌸💖" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #ffe6f0;
+      --bg-bottom: #fff5f8;
+      --accent-pink: #ff4d79;
+      --accent-deep: #d81b60;
+      --accent-soft: #ff85a2;
+      --text-main: #4a152b;
+      --card-bg: rgba(255, 255, 255, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 20%, #fff0f6 0%, #ffd6e7 55%, #ffc2dc 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      transition: background 0.6s ease;
+    }
+
+    body.mode-not {
+      background: radial-gradient(circle at 50% 20%, #f3eef8 0%, #e3d7f4 60%, #d4c5ec 100%);
+    }
+
+    body.mode-final {
+      background: radial-gradient(circle at 50% 25%, #fff5f8 0%, #ffb3c6 50%, #ff7597 100%);
+    }
+
+    /* Floating background particles */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.5; }
+      100% {
+        transform: translateY(-15vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Top Header & Status */
+    .header-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      padding: 18px 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent-deep);
+      box-shadow: 0 4px 15px rgba(255, 77, 121, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .icon-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.12);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .greeting-pill {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #9c2758;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 4px 14px;
+      border-radius: 99px;
+      display: none;
+    }
+
+    .status-banner {
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 24px;
+      border-radius: 26px;
+      box-shadow: 0 10px 30px rgba(255, 77, 121, 0.18), inset 0 2px 0 rgba(255, 255, 255, 1);
+      border: 2px solid rgba(255, 133, 162, 0.35);
+      min-width: 280px;
+      max-width: 92vw;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .status-banner.pop {
+      transform: scale(1.08);
+    }
+
+    .status-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.5rem, 6vw, 2.05rem);
+      font-weight: 700;
+      color: var(--accent-deep);
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+
+    .status-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #8c4a67;
+      margin-top: 4px;
+    }
+
+    /* Flower Stage */
+    .stage {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .flower-svg {
+      width: min(88vw, 410px);
+      height: min(88vw, 410px);
+      max-height: 56dvh;
+      overflow: visible;
+      filter: drop-shadow(0 16px 28px rgba(180, 40, 90, 0.16));
+    }
+
+    /* Stem sway animation */
+    .flower-head-group {
+      transform-origin: 200px 200px;
+      animation: gentleBreeze 4.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleBreeze {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(2deg) translateY(-4px); }
+    }
+
+    /* Petals */
+    .petal-wrapper {
+      cursor: pointer;
+    }
+
+    .petal-inner {
+      transform-origin: 200px 200px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+
+    .petal-wrapper:hover .petal-inner {
+      transform: scale(1.06) translateY(-6px);
+      filter: drop-shadow(0 6px 14px rgba(255, 77, 121, 0.38));
+    }
+
+    .petal-wrapper:active .petal-inner {
+      transform: scale(0.95);
+    }
+
+    /* Plucked falling petal animation */
+    .petal-wrapper.plucked {
+      pointer-events: none;
+    }
+
+    .petal-wrapper.plucked .petal-inner {
+      animation: pluckAndFall 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes pluckAndFall {
+      0% {
+        transform: scale(1.1) translateY(-12px);
+        opacity: 1;
+      }
+      35% {
+        transform: translate(var(--drift-x1, 35px), -45px) rotate(var(--rot-1, 25deg)) scale(0.95);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(var(--drift-x2, 95px), 160px) rotate(var(--rot-2, 115deg)) scale(0.6);
+        opacity: 0;
+      }
+    }
+
+    /* Flower Center Face */
+    .flower-center {
+      cursor: pointer;
+      transform-origin: 200px 200px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .flower-center.bounce {
+      animation: centerBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes centerBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    /* Floating word popups on pluck */
+    .pluck-toast {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: white;
+      color: var(--accent-deep);
+      box-shadow: 0 8px 24px rgba(216, 27, 96, 0.25);
+      animation: floatToast 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes floatToast {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.6);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(-50%, -25px) scale(1.08);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -75px) scale(0.95);
+      }
+    }
+
+    /* Bottom Controls */
+    .footer-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      padding: 0 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .petal-counter {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 77, 121, 0.28);
+      border: 1.5px solid rgba(255, 77, 121, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: var(--accent-pink);
+      transform: scale(1.2);
+      box-shadow: 0 0 8px rgba(255, 77, 121, 0.6);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 20px rgba(216, 27, 96, 0.2);
+    }
+
+    .btn:active {
+      transform: scale(0.94);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d79 0%, #ff2a6d 100%);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--accent-deep);
+      border: 1.5px solid rgba(255, 77, 121, 0.3);
+    }
+
+    /* Final Celebration Card Overlay */
+    .final-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(74, 21, 43, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .final-modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .final-card {
+      background: rgba(255, 255, 255, 0.96);
+      width: 100%;
+      max-width: 390px;
+      border-radius: 32px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(180, 20, 70, 0.35), inset 0 2px 0 #fff;
+      border: 3px solid #ffb3c6;
+      transform: scale(0.8) translateY(20px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .final-modal.show .final-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .big-heart {
+      font-size: 4.2rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      50% { transform: scale(1.05); }
+      75% { transform: scale(1.22); }
+    }
+
+    .final-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: var(--accent-deep);
+      margin-bottom: 8px;
+    }
+
+    .final-msg {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #6d2846;
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .final-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Customize Share Link Modal */
+    .share-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(74, 21, 43, 0.45);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .share-modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .share-card {
+      background: white;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      border: 2px solid #ffd6e7;
+    }
+
+    .share-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: var(--accent-deep);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .share-card p {
+      font-size: 0.88rem;
+      color: #7b4f61;
+      margin-bottom: 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #7b3b55;
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #f3c1d4;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 0 3px rgba(255, 77, 121, 0.15);
+    }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2b0b18;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background petals & hearts -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Top Bar & Status -->
+  <header class="header-wrap">
+    <div class="top-bar">
+      <div class="badge" id="petalBadge">🌸 11 Petals Left</div>
+      <div class="icon-btns">
+        <button class="icon-btn" id="soundBtn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="customizeBtn" title="Customize & Share Link" aria-label="Share Link">💌</button>
+        <button class="icon-btn" id="resetTopBtn" title="Regrow Flower" aria-label="Reset">🔄</button>
+      </div>
+    </div>
+
+    <div class="greeting-pill" id="greetingPill"></div>
+
+    <div class="status-banner" id="statusBanner">
+      <div class="status-title" id="statusTitle">Tap a petal! 🌸</div>
+      <div class="status-sub" id="statusSub">Pluck each petal to see if they love you...</div>
+    </div>
+  </header>
+
+  <!-- Interactive Daisy SVG Stage -->
+  <main class="stage">
+    <svg class="flower-svg" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Petal gradient -->
+        <linearGradient id="petalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="70%" stop-color="#fff0f5" />
+          <stop offset="100%" stop-color="#ffc2d9" />
+        </linearGradient>
+
+        <!-- Plucked / hover highlight -->
+        <linearGradient id="centerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe066" />
+          <stop offset="65%" stop-color="#ffb703" />
+          <stop offset="100%" stop-color="#fb8500" />
+        </linearGradient>
+
+        <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#52b788" />
+          <stop offset="100%" stop-color="#2d6a4f" />
+        </linearGradient>
+      </defs>
+
+      <!-- Stem & Leaves -->
+      <path d="M 200 210 Q 185 320 198 435" fill="none" stroke="url(#stemGrad)" stroke-width="14" stroke-linecap="round" />
+      <!-- Left Leaf -->
+      <path d="M 193 335 Q 130 310 120 345 Q 145 375 193 352 Z" fill="#52b788" />
+      <!-- Right Leaf -->
+      <path d="M 196 300 Q 260 270 272 305 Q 245 335 196 318 Z" fill="#40916c" />
+
+      <!-- Swaying Flower Head -->
+      <g class="flower-head-group" id="flowerHead">
+        <!-- Dynamic Petals Container -->
+        <g id="petalsContainer"></g>
+
+        <!-- Flower Center with Cute Kawaii Face -->
+        <g class="flower-center" id="flowerCenter">
+          <circle cx="200" cy="200" r="46" fill="url(#centerGrad)" stroke="#fff" stroke-width="3" />
+          <circle cx="200" cy="200" r="40" fill="none" stroke="#f77f00" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5" />
+
+          <!-- Cute Rosy Cheeks -->
+          <ellipse cx="176" cy="206" rx="7" ry="4.5" fill="#ff4d79" opacity="0.55" />
+          <ellipse cx="224" cy="206" rx="7" ry="4.5" fill="#ff4d79" opacity="0.55" />
+
+          <!-- Eyes (dynamic by mood) -->
+          <g id="faceEyes">
+            <circle cx="183" cy="195" r="4.5" fill="#3d1e05" />
+            <circle cx="181.5" cy="193.5" r="1.5" fill="#fff" />
+            <circle cx="217" cy="195" r="4.5" fill="#3d1e05" />
+            <circle cx="215.5" cy="193.5" r="1.5" fill="#fff" />
+          </g>
+
+          <!-- Mouth (dynamic by mood) -->
+          <path id="faceMouth" d="M 191 206 Q 200 215 209 206" fill="none" stroke="#3d1e05" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+      </g>
+    </svg>
+  </main>
+
+  <!-- Bottom Controls -->
+  <footer class="footer-wrap">
+    <div class="petal-counter" id="petalDots"></div>
+    <div class="action-row">
+      <button class="btn btn-primary" id="pluckNextBtn">🌸 Pluck a Petal</button>
+      <button class="btn btn-secondary" id="openShareBtn">🔗 Share Link</button>
+    </div>
+  </footer>
+
+  <!-- Final "Loves Me!" Celebration Modal -->
+  <div class="final-modal" id="finalModal">
+    <div class="final-card">
+      <div class="big-heart">💖</div>
+      <h2 class="final-title" id="finalTitle">LOVES ME!! ❤️</h2>
+      <p class="final-msg" id="finalMsg">
+        Every last petal says it's meant to be! ✨🌸
+      </p>
+      <div class="final-actions">
+        <button class="btn btn-primary" id="playAgainBtn">🌸 Pluck Again</button>
+        <button class="btn btn-secondary" id="shareFromFinalBtn">💌 Send to Someone Special</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize & Share Link Modal -->
+  <div class="share-modal" id="shareModal">
+    <div class="share-card">
+      <h3>💌 Personalize Your Link</h3>
+      <p>Send a custom flower that always finishes on "Loves Me!" ❤️</p>
+      <div class="field">
+        <label for="inputTo">Their Name (optional)</label>
+        <input type="text" id="inputTo" placeholder="e.g. Alex" maxlength="30" />
+      </div>
+      <div class="field">
+        <label for="inputFrom">Your Name (optional)</label>
+        <input type="text" id="inputFrom" placeholder="e.g. Sam" maxlength="30" />
+      </div>
+      <div class="field">
+        <label for="inputMsg">Secret Final Message (optional)</label>
+        <input type="text" id="inputMsg" placeholder="e.g. Will you be my Valentine? 💕" maxlength="90" />
+      </div>
+      <div class="action-row" style="margin-top: 16px;">
+        <button class="btn btn-primary" id="copyCustomLinkBtn" style="flex:1;">📋 Copy Share Link</button>
+        <button class="btn btn-secondary" id="closeShareModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="copy-toast" id="copyToast">✨ Link copied to clipboard!</div>
+
+  <script>
+    const INITIAL_CONFIG = typeof __INITIAL_CONFIG_JSON__ !== 'undefined' ? __INITIAL_CONFIG_JSON__ : null;
+
+    function generateClientConfig() {
+      const params = new URLSearchParams(window.location.search);
+      const oddCounts = [9, 11, 13];
+      let count = oddCounts[Math.floor(Math.random() * oddCounts.length)];
+      const reqPetals = params.get('petals');
+      if (reqPetals && /^\d+$/.test(reqPetals)) {
+        count = parseInt(reqPetals, 10);
+        if (count % 2 === 0) count += 1;
+        count = Math.max(5, Math.min(21, count));
+      }
+      const toName = (params.get('to') || '').trim();
+      const fromName = (params.get('from') || '').trim();
+      const customMsg = (params.get('msg') || '').trim();
+      const sequence = [];
+      for (let i = 0; i < count; i++) {
+        const isLovesMe = (i % 2 === 0);
+        const isLast = (i === count - 1);
+        let text = isLovesMe ? 'Loves me 💖' : 'Loves me not 🥺';
+        let status = isLovesMe ? 'love' : 'not';
+        if (isLast) {
+          text = fromName ? `${fromName} LOVES YOU!! ❤️✨` : 'HE/SHE LOVES ME!! ❤️✨';
+          status = 'final_love';
+        }
+        sequence.push({ index: i, isLovesMe, isLast, text, status });
+      }
+      return { petalCount: count, toName, fromName, customMsg, sequence };
+    }
+
+    let flowerConfig = INITIAL_CONFIG || generateClientConfig();
+    // Always sync URL query params on load (works on both Python server & GitHub Pages!)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('to') || urlParams.has('from') || urlParams.has('msg') || !INITIAL_CONFIG) {
+      flowerConfig = generateClientConfig();
+    }
+    let currentStep = 0;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    const petalsContainer = document.getElementById('petalsContainer');
+    const petalBadge = document.getElementById('petalBadge');
+    const statusBanner = document.getElementById('statusBanner');
+    const statusTitle = document.getElementById('statusTitle');
+    const statusSub = document.getElementById('statusSub');
+    const petalDots = document.getElementById('petalDots');
+    const flowerCenter = document.getElementById('flowerCenter');
+    const faceEyes = document.getElementById('faceEyes');
+    const faceMouth = document.getElementById('faceMouth');
+    const finalModal = document.getElementById('finalModal');
+    const finalTitle = document.getElementById('finalTitle');
+    const finalMsg = document.getElementById('finalMsg');
+    const greetingPill = document.getElementById('greetingPill');
+    const shareModal = document.getElementById('shareModal');
+    const copyToast = document.getElementById('copyToast');
+
+    // Initialize Web Audio synth for cute pop & chime sounds (no external audio files needed)
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        if (type === 'love') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.14); // E5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'not') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now); // A4
+          osc.frequency.exponentialRampToValueAtTime(349.23, now + 0.16); // F4
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'final') {
+          const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.45);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function createBackgroundParticles() {
+      const container = document.getElementById('bgParticles');
+      container.innerHTML = '';
+      const symbols = ['🌸', '💖', '✨', '🌷', '💕', '💮'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.animationDuration = `${7 + Math.random() * 8}s`;
+        el.style.animationDelay = `${-Math.random() * 12}s`;
+        el.style.fontSize = `${1 + Math.random() * 0.9}rem`;
+        container.appendChild(el);
+      }
+    }
+
+    function setFaceMood(mood) {
+      flowerCenter.classList.remove('bounce');
+      void flowerCenter.offsetWidth;
+      flowerCenter.classList.add('bounce');
+
+      if (mood === 'love') {
+        faceEyes.innerHTML = `
+          <path d="M 176 196 Q 183 188 190 196" fill="none" stroke="#3d1e05" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M 210 196 Q 217 188 224 196" fill="none" stroke="#3d1e05" stroke-width="3.2" stroke-linecap="round"/>
+        `;
+        faceMouth.setAttribute('d', 'M 190 205 Q 200 217 210 205');
+      } else if (mood === 'not') {
+        faceEyes.innerHTML = `
+          <circle cx="183" cy="195" r="4.5" fill="#3d1e05" />
+          <circle cx="181" cy="193" r="1.8" fill="#fff" />
+          <circle cx="217" cy="195" r="4.5" fill="#3d1e05" />
+          <circle cx="215" cy="193" r="1.8" fill="#fff" />
+        `;
+        faceMouth.setAttribute('d', 'M 192 212 Q 200 205 208 212');
+      } else if (mood === 'final') {
+        faceEyes.innerHTML = `
+          <text x="174" y="201" font-size="16">❤️</text>
+          <text x="210" y="201" font-size="16">❤️</text>
+        `;
+        faceMouth.setAttribute('d', 'M 188 205 Q 200 220 212 205');
+      } else {
+        faceEyes.innerHTML = `
+          <circle cx="183" cy="195" r="4.5" fill="#3d1e05" />
+          <circle cx="181.5" cy="193.5" r="1.5" fill="#fff" />
+          <circle cx="217" cy="195" r="4.5" fill="#3d1e05" />
+          <circle cx="215.5" cy="193.5" r="1.5" fill="#fff" />
+        `;
+        faceMouth.setAttribute('d', 'M 191 206 Q 200 215 209 206');
+      }
+    }
+
+    function buildFlower() {
+      currentStep = 0;
+      document.body.className = '';
+      finalModal.classList.remove('show');
+      petalsContainer.innerHTML = '';
+      petalDots.innerHTML = '';
+
+      const count = flowerConfig.petalCount;
+      updateGreeting();
+
+      // Create indicator dots
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot active';
+        petalDots.appendChild(dot);
+      }
+
+      // Create SVG Petals around (200, 200)
+      const svgNS = 'http://www.w3.org/2000/svg';
+      for (let i = 0; i < count; i++) {
+        const angle = (360 / count) * i;
+        const wrapper = document.createElementNS(svgNS, 'g');
+        wrapper.setAttribute('class', 'petal-wrapper');
+        wrapper.setAttribute('transform', `rotate(${angle} 200 200)`);
+        wrapper.dataset.index = i;
+
+        const inner = document.createElementNS(svgNS, 'g');
+        inner.setAttribute('class', 'petal-inner');
+
+        // Teardrop daisy petal shape extending upward from center
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute(
+          'd',
+          'M 200 165 C 174 130, 168 62, 200 44 C 232 62, 226 130, 200 165 Z'
+        );
+        path.setAttribute('fill', 'url(#petalGrad)');
+        path.setAttribute('stroke', '#ffb3c6');
+        path.setAttribute('stroke-width', '2');
+
+        // Subtle center crease line on petal
+        const crease = document.createElementNS(svgNS, 'path');
+        crease.setAttribute('d', 'M 200 155 L 200 72');
+        crease.setAttribute('stroke', '#ffd6e4');
+        crease.setAttribute('stroke-width', '1.5');
+        crease.setAttribute('stroke-linecap', 'round');
+
+        inner.appendChild(path);
+        inner.appendChild(crease);
+        wrapper.appendChild(inner);
+
+        wrapper.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          pluckPetal(wrapper, e.clientX, e.clientY);
+        });
+
+        petalsContainer.appendChild(wrapper);
+      }
+
+      petalBadge.textContent = `🌸 ${count} Petals Left`;
+      statusTitle.textContent = 'Tap any petal! 🌸';
+      statusSub.textContent = 'Pluck a petal to start: Loves me, loves me not...';
+      setFaceMood('idle');
+    }
+
+    function updateGreeting() {
+      const to = flowerConfig.toName;
+      const from = flowerConfig.fromName;
+      if (to && from) {
+        greetingPill.style.display = 'inline-block';
+        greetingPill.textContent = `💌 For ${to}, from ${from}`;
+      } else if (to) {
+        greetingPill.style.display = 'inline-block';
+        greetingPill.textContent = `💌 A special flower for ${to}`;
+      } else if (from) {
+        greetingPill.style.display = 'inline-block';
+        greetingPill.textContent = `💌 Sent by ${from}`;
+      } else {
+        greetingPill.style.display = 'none';
+      }
+    }
+
+    function spawnToast(text, x, y) {
+      const toast = document.createElement('div');
+      toast.className = 'pluck-toast';
+      toast.textContent = text;
+      const posX = x || window.innerWidth / 2;
+      const posY = y || window.innerHeight / 2 - 40;
+      toast.style.left = `${posX}px`;
+      toast.style.top = `${posY}px`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 1100);
+    }
+
+    function spawnHeartConfetti() {
+      const emojis = ['❤️', '💖', '💘', '🌸', '✨', '💕'];
+      for (let i = 0; i < 36; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.style.position = 'fixed';
+          el.style.zIndex = '45';
+          el.style.left = `${10 + Math.random() * 80}vw`;
+          el.style.top = `-5vh`;
+          el.style.fontSize = `${1.4 + Math.random() * 1.4}rem`;
+          el.style.pointerEvents = 'none';
+          el.style.transition = `transform ${1.8 + Math.random() * 1.5}s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 2.2s ease`;
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          document.body.appendChild(el);
+
+          requestAnimationFrame(() => {
+            el.style.transform = `translate(${(Math.random() - 0.5) * 160}px, 108vh) rotate(${Math.random() * 520}deg)`;
+            el.style.opacity = '0';
+          });
+          setTimeout(() => el.remove(), 3400);
+        }, i * 45);
+      }
+    }
+
+    function pluckPetal(wrapperEl, clientX, clientY) {
+      if (!wrapperEl || wrapperEl.classList.contains('plucked')) return;
+      if (currentStep >= flowerConfig.petalCount) return;
+
+      const stepData = flowerConfig.sequence[currentStep];
+      currentStep++;
+      const remaining = flowerConfig.petalCount - currentStep;
+
+      // Random drift values for natural falling
+      const drift1 = (Math.random() > 0.5 ? 1 : -1) * (25 + Math.random() * 35);
+      const drift2 = drift1 * 2.4;
+      const rot1 = (Math.random() - 0.5) * 60;
+      const rot2 = rot1 + (Math.random() > 0.5 ? 95 : -95);
+
+      wrapperEl.style.setProperty('--drift-x1', `${drift1}px`);
+      wrapperEl.style.setProperty('--drift-x2', `${drift2}px`);
+      wrapperEl.style.setProperty('--rot-1', `${rot1}deg`);
+      wrapperEl.style.setProperty('--rot-2', `${rot2}deg`);
+      wrapperEl.classList.add('plucked');
+
+      // Update dots
+      const dots = petalDots.querySelectorAll('.dot');
+      if (dots[remaining]) {
+        dots[remaining].classList.remove('active');
+      }
+
+      // Banner pop animation
+      statusBanner.classList.remove('pop');
+      void statusBanner.offsetWidth;
+      statusBanner.classList.add('pop');
+
+      // Update status & mood
+      if (stepData.isLast) {
+        petalBadge.textContent = `💖 All Petals Plucked!`;
+        statusTitle.textContent = stepData.text;
+        statusSub.textContent = 'It was meant to be all along! ❤️';
+        document.body.className = 'mode-final';
+        setFaceMood('final');
+        playTone('final');
+        spawnToast('LOVES ME!! ❤️', clientX, clientY);
+        spawnHeartConfetti();
+
+        // Populate and display final celebration card
+        const from = flowerConfig.fromName;
+        const to = flowerConfig.toName;
+        if (from && to) {
+          finalTitle.textContent = `${from} Loves You, ${to}! ❤️`;
+        } else if (from) {
+          finalTitle.textContent = `${from} Loves You! ❤️`;
+        } else {
+          finalTitle.textContent = `LOVES ME!! ❤️`;
+        }
+
+        if (flowerConfig.customMsg) {
+          finalMsg.textContent = `"${flowerConfig.customMsg}" 💖`;
+        } else {
+          finalMsg.textContent = `Every single petal led to this moment — 100% LOVES YOU! 🌸✨`;
+        }
+
+        setTimeout(() => {
+          finalModal.classList.add('show');
+        }, 750);
+      } else if (stepData.isLovesMe) {
+        petalBadge.textContent = `🌸 ${remaining} Petal${remaining === 1 ? '' : 's'} Left`;
+        statusTitle.textContent = 'Loves me! 💖';
+        statusSub.textContent = remaining === 1 ? 'Only 1 last petal left... 👀' : 'Keep going, tap the next petal!';
+        document.body.className = '';
+        setFaceMood('love');
+        playTone('love');
+        spawnToast('Loves me 💖', clientX, clientY);
+      } else {
+        petalBadge.textContent = `🌸 ${remaining} Petal${remaining === 1 ? '' : 's'} Left`;
+        statusTitle.textContent = 'Loves me not... 🥺';
+        statusSub.textContent = 'Don’t stop there! Pluck another petal! 🌸';
+        document.body.className = 'mode-not';
+        setFaceMood('not');
+        playTone('not');
+        spawnToast('Loves me not 🥺', clientX, clientY);
+      }
+    }
+
+    // Button listeners
+    document.getElementById('pluckNextBtn').addEventListener('click', () => {
+      const available = Array.from(petalsContainer.querySelectorAll('.petal-wrapper:not(.plucked)'));
+      if (available.length > 0) {
+        const target = available[0];
+        const rect = target.getBoundingClientRect();
+        pluckPetal(target, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+    });
+
+    async function resetFlower() {
+      try {
+        const res = await fetch('/api/flower' + window.location.search);
+        if (res.ok) {
+          flowerConfig = await res.json();
+        } else {
+          flowerConfig = generateClientConfig();
+        }
+      } catch (e) {
+        flowerConfig = generateClientConfig();
+      }
+      buildFlower();
+    }
+
+    document.getElementById('resetTopBtn').addEventListener('click', resetFlower);
+    document.getElementById('playAgainBtn').addEventListener('click', resetFlower);
+    flowerCenter.addEventListener('click', () => {
+      setFaceMood('love');
+      playTone('love');
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    // Share & Personalize Modal
+    function openShareModal() {
+      document.getElementById('inputTo').value = flowerConfig.toName || '';
+      document.getElementById('inputFrom').value = flowerConfig.fromName || '';
+      document.getElementById('inputMsg').value = flowerConfig.customMsg || '';
+      shareModal.classList.add('show');
+    }
+
+    document.getElementById('customizeBtn').addEventListener('click', openShareModal);
+    document.getElementById('openShareBtn').addEventListener('click', openShareModal);
+    document.getElementById('shareFromFinalBtn').addEventListener('click', () => {
+      finalModal.classList.remove('show');
+      openShareModal();
+    });
+    document.getElementById('closeShareModalBtn').addEventListener('click', () => {
+      shareModal.classList.remove('show');
+    });
+
+    document.getElementById('copyCustomLinkBtn').addEventListener('click', async () => {
+      const to = document.getElementById('inputTo').value.trim();
+      const from = document.getElementById('inputFrom').value.trim();
+      const msg = document.getElementById('inputMsg').value.trim();
+
+      const url = new URL(window.location.origin + window.location.pathname);
+      if (to) url.searchParams.set('to', to);
+      if (from) url.searchParams.set('from', from);
+      if (msg) url.searchParams.set('msg', msg);
+
+      const shareUrl = url.toString();
+
+      // Update current live flower too and regrow all petals fresh!
+      flowerConfig.toName = to;
+      flowerConfig.fromName = from;
+      flowerConfig.customMsg = msg;
+      window.history.replaceState({}, '', shareUrl);
+      resetFlower();
+
+      try {
+        if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+          await navigator.share({
+            title: '🌸 Loves Me, Loves Me Not 💖',
+            text: to ? `Hey ${to}, tap each petal on this flower! 🌸` : 'Tap each petal to see if they love you! 🌸',
+            url: shareUrl
+          });
+        } else {
+          await navigator.clipboard.writeText(shareUrl);
+        }
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      shareModal.classList.remove('show');
+      copyToast.classList.add('show');
+      setTimeout(() => copyToast.classList.remove('show'), 2500);
+    });
+
+    // Boot
+    createBackgroundParticles();
+    buildFlower();
+  </script>
+</body>
+</html>

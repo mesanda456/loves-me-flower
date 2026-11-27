@@ -1,0 +1,7 @@
+# Ignore private tunnel SSH keys
+tunnel_key
+tunnel_key.pub
+__pycache__/
+*.pyc
+.DS_Store
+.env
